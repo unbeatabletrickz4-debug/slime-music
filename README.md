@@ -1,65 +1,44 @@
-# yt-dlp Music Player
+# Slime Music
 
-A small web music player powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp).
-Paste a link (YouTube, SoundCloud, and most sites yt-dlp supports), or search
-YouTube, and play the audio in your browser. Your queue is saved in your
-browser's local storage.
+**Slime Music** is a free Android music player APK. Stream songs in
+hi-quality with **no login and no ads** — just open the app and play.
 
-> For personal use with content you have the right to play. Some sites may
-> require sign-in cookies in some regions — see "Cookies" below.
+## Download
 
-## Run it locally
+Get the latest APK from the [Releases](https://github.com/unbeatabletrickz4-debug/slime-music/releases)
+page. Android 8.0 or newer. Installing a newer version over an older one
+keeps your playlists, Liked Songs and history.
+
+## Features
+
+- **No account, no sign-in, no ads** — nothing to set up
+- **Hi-quality streaming** from two music catalogs; whichever source is
+  faster and better for a song is the one that plays
+- **Hinglish lyrics** for Indian and Pakistani songs, with word-by-word
+  karaoke highlighting where available
+- **Home feed that learns your taste** — pick your music types on first
+  open, then Daily Mix and "Because you listened to…" rows update from
+  what you actually play
+- **Search filters** — All, Songs, Albums, Artists and Playlists
+- **Playlists, Liked Songs, Recently Played**, downloads and cached
+  songs for offline listening
+- **Background play** with notification controls, queue with drag to
+  reorder, shuffle, repeat, AutoPlay, sleep timer, crossfade and
+  equalizer
+- Album-art-matched Now Playing screen with swipe gestures everywhere
+
+## Web player (optional)
+
+This repository also contains a small web version of the player
+(`server.py` + `index.html`). Paste a link or search, and play audio in
+your browser; your queue is saved in the browser's local storage.
 
 ```bash
 pip install -r requirements.txt
 python server.py
 ```
 
-Open http://localhost:8000
+Open http://localhost:8000 (custom port: `PORT=9000 python server.py`).
 
-Custom port: `PORT=9000 python server.py`
-
-## Put it on GitHub
-
-1. Create a new empty repository on GitHub (no README).
-2. In this folder:
-
-```bash
-git init
-git add .
-git commit -m "yt-dlp music player"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
-
-Or upload the zip version through GitHub's web upload if you don't use git.
-
-## Deploy it online (a server must run yt-dlp — GitHub Pages can't)
-
-GitHub Pages only serves static files, so it cannot run this backend.
-Use any host that runs Python/Docker:
-
-- **Render / Railway / Fly.io:** connect the GitHub repo, use the included
-  `Dockerfile` (or `render.yaml` on Render), and it will be online at an
-  https URL.
-- **GitHub Codespaces:** open the repo in Codespaces, run the commands under
-  "Run it locally", and use the forwarded port 8000 URL for a private,
-  temporary online version.
-
-## Cookies (only if a site says "sign in to confirm")
-
-Export cookies for that site from your browser into a `cookies.txt`
-(Netscape format, keep it private — never commit it; it's in `.gitignore`),
-then run:
-
-```bash
-YTDLP_COOKIES=/path/to/cookies.txt python server.py
-```
-
-## How it works
-
-- `server.py` — stdlib-only Python server. `/api/info` and `/api/search`
-  use yt-dlp to get metadata, `/api/stream` proxies the best-audio stream
-  with Range support so seeking works.
-- `index.html` — the player (queue, search, play/pause, seek, volume).
+> For personal use with content you have the right to play. Some sites
+> may require sign-in cookies in some regions.

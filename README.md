@@ -1,3 +1,5 @@
+![Slime Music](banner.jpg)
+
 # Slime Music
 
 **Slime Music** is a free Android music player APK. Stream songs in
